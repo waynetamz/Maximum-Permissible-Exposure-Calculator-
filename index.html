@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Maximum Permissible Exposure Of Skin To Laser Radiation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Maximum Permissible Exposure Of Skin To Laser Radiation</h1>
+    </header>
+
+    <!-- Calculator Card -->
+    <main class="card" role="main" aria-labelledby="title">
+      <div class="grid">
+        <div>
+          <label for="wavelength">Wavelength (nm)</label>
+          <input id="wavelength" type="number" placeholder="e.g. 310" min="180" max="1000000" step="any" />
+          <div class="hint">Valid range: <strong>180 – 1,000,000</strong> nm</div>
+        </div>
+
+        <div>
+          <label for="time">Exposure time (s)</label>
+          <input id="time" type="text" placeholder="e.g. 0.01 or 1e-2" />
+          <div class="hint">Enter seconds — decimal or scientific notation accepted (e.g. <code>1e-9</code>).</div>
+        </div>
+
+        <div style="grid-column: span 2;">
+          <button id="calc">Calculate MPE</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" aria-live="polite">
+        Enter wavelength & time, then press Calculate.
+      </div>
+    </main>
+
+    <!-- Info Card -->
+    <section class="card info-card">
+      <h2>Notes</h2>
+      <ul>
+        <li>Tool strictly follows values and formulas from the three tables provided.</li>
+        <li>Correction factors (C₁, C₂, C₄) are auto-calculated where required.</li>
+        <li>Exposure time supported: <strong>&lt;10⁻⁹ s up to 30,000 s</strong>.</li>
+        <li>Wavelength supported: <strong>180 nm – 1,000,000 nm</strong>.</li>
+      </ul>
+
+      <h2>Examples</h2>
+      <ul>
+        <li>λ = 200 nm, t = <code>1e-10</code> → UV case</li>
+        <li>λ = 310 nm, t = <code>0.01</code> → Near-UV case</li>
+        <li>λ = 500 nm, t = <code>1e-4</code> → Visible case</li>
+        <li>λ = 800 nm, t = <code>1</code> → Near-IR case</li>
+        <li>λ = 3000 nm, t = <code>100</code> → Far-IR case</li>
+      </ul>
+    </section>
+
+    <footer>
+      Built from the three tables. The result shows formula + computed numeric MPE.
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
